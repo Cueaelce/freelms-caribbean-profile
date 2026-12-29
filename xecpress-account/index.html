@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Static XeCpress LDAPoints account interface concept. Sample data only; no sign-in or account functions are connected.">
+  <title>XeCpress — LDAPoints Account Demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="demo-banner" role="note">
+    <strong>Static design demo</strong>
+    <span>Sample content only — this is not a real account, payment card, balance, or sign-in service.</span>
+  </div>
+  <header class="topbar">
+    <a class="brand" href="../" aria-label="FreeLMS home">
+      <span class="brand-mark">X</span>
+      <span>XeCpress<small>LDAPoints ACCOUNT</small></span>
+    </a>
+    <nav aria-label="Account preview navigation">
+      <a href="#overview">Overview</a>
+      <a href="#assets">Assets</a>
+      <a href="#statements">Statements</a>
+    </nav>
+    <a class="back-link" href="../#signin">FreeLMS site <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar" aria-label="Preview menu">
+      <p class="menu-label">ACCOUNT PREVIEW</p>
+      <a class="menu-item active" href="#overview"><span>▦</span> Dashboard</a>
+      <a class="menu-item" href="#assets"><span>◈</span> Asset equity</a>
+      <a class="menu-item" href="#coordination"><span>⌘</span> Source coordination</a>
+      <a class="menu-item" href="#study"><span>▤</span> Study fields</a>
+      <a class="menu-item" href="#statements"><span>≡</span> Statements</a>
+      <div class="sidebar-note">
+        <span class="shield" aria-hidden="true">✓</span>
+        <strong>Preview mode</strong>
+        <p>Authentication and private account data are not connected.</p>
+      </div>
+    </aside>
+
+    <div class="content">
+      <section class="welcome" id="overview">
+        <div>
+          <p class="eyebrow">STUDENT &amp; MEMBER PORTAL</p>
+          <h1>Welcome to your<br><span>LDAPoints account.</span></h1>
+          <p class="intro">A concept for viewing points, learning activity, and community initiatives in one place.</p>
+        </div>
+        <div class="login-card">
+          <div class="login-heading">
+            <span class="login-icon" aria-hidden="true">↗</span>
+            <div><strong>Member sign-in</strong><small>Preview only · not connected</small></div>
+          </div>
+          <label for="member-id">Email or member ID</label>
+          <input id="member-id" type="text" placeholder="Unavailable in demo" disabled>
+          <label for="member-password">Password</label>
+          <input id="member-password" type="password" placeholder="Sign-in is not active" disabled>
+          <button type="button" disabled>Sign-in unavailable</button>
+          <p>Do not enter real credentials. Secure authentication must be implemented before launch.</p>
+        </div>
+      </section>
+
+      <section class="summary-grid" aria-label="Sample account overview">
+        <article class="points-card">
+          <div class="card-top">
+            <span>OPENING BALANCE <span class="sample-tag">SAMPLE</span></span>
+            <span class="points-icon" aria-hidden="true">✦</span>
+          </div>
+          <p class="balance">457,239 <span>LDAPoints</span></p>
+          <p class="card-foot">Illustrative figure only · not a real or redeemable balance</p>
+          <div class="sparkline" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </article>
+        <article class="payment-card">
+          <div class="payment-top"><span class="chip" aria-hidden="true"></span><span class="card-dots" aria-hidden="true">••••</span></div>
+          <div class="payment-number">•••• &nbsp; •••• &nbsp; •••• &nbsp; 0000</div>
+          <div class="payment-bottom"><span>DEMO MEMBER<br><strong>NOT A REAL CARD</strong></span><span class="visa">VISA<small>Illustration</small></span></div>
+        </article>
+      </section>
+
+      <section class="section-block" id="assets">
+        <div class="section-title">
+          <div><p class="eyebrow">ACCOUNT SNAPSHOT</p><h2>Asset equity</h2></div>
+          <span class="status-pill">Demo data</span>
+        </div>
+        <div class="asset-grid">
+          <article class="asset-card"><span class="asset-icon teal">◉</span><div><h3>Community savings</h3><p>Sample category · no live value</p></div><strong>—</strong></article>
+          <article class="asset-card"><span class="asset-icon gold">▣</span><div><h3>Education financing</h3><p>Sample category · no live value</p></div><strong>—</strong></article>
+          <article class="asset-card"><span class="asset-icon purple">◇</span><div><h3>Cooperative investment</h3><p>Sample category · no live value</p></div><strong>—</strong></article>
+        </div>
+      </section>
+
+      <section class="section-block two-column">
+        <article class="info-panel" id="coordination">
+          <div class="section-title"><div><p class="eyebrow">COMMUNITY</p><h2>Source coordination</h2></div><span class="panel-icon">⌘</span></div>
+          <p class="body-copy">A future workspace for coordinating sources, community contributions, and cooperative projects.</p>
+          <div class="tag-list"><span>Microfinance research</span><span>Community initiatives</span><span>Cooperation</span></div>
+          <p class="placeholder">Project records will appear here when an authorized service is connected.</p>
+        </article>
+        <article class="info-panel" id="study">
+          <div class="section-title"><div><p class="eyebrow">LEARNING</p><h2>Study fields</h2></div><span class="panel-icon">▤</span></div>
+          <p class="body-copy">A future learning area for study interests and education-financing resources.</p>
+          <div class="study-row"><span class="study-icon">01</span><span><strong>Business development</strong><small>Study field preview</small></span></div>
+          <div class="study-row"><span class="study-icon">02</span><span><strong>Financial inclusion</strong><small>Study field preview</small></span></div>
+          <div class="study-row"><span class="study-icon">03</span><span><strong>Community economics</strong><small>Study field preview</small></span></div>
+        </article>
+      </section>
+
+      <section class="section-block statements" id="statements">
+        <div class="section-title">
+          <div><p class="eyebrow">ACCOUNT ACTIVITY</p><h2>Statements</h2></div>
+          <span class="status-pill">Not connected</span>
+        </div>
+        <div class="empty-state"><span aria-hidden="true">≡</span><strong>No statements in this demo</strong><p>Statements require a secure account service and verified account records.</p></div>
+      </section>
+
+      <footer>
+        <span>XeCpress — LDAPoints Account · Static concept</span>
+        <a href="../">Return to FreeLMS CARIBBEAN, .LDA</a>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>

@@ -147,7 +147,7 @@
               <div><label for="enroll-interest">Program or area of interest</label><select id="enroll-interest" name="interest"><option>General education and learning</option><option>Professional skills development</option><option>Entrepreneurship and business</option><option>Community initiatives</option><option>Other / not sure yet</option></select></div>
               <label style="display:flex;gap:9px;align-items:flex-start"><input type="checkbox" required style="width:auto;margin-top:5px"> I agree that the organization may contact me about this inquiry.</label>
               <button class="btn" type="submit">Submit enrollment inquiry</button>
-              <p id="enroll-result" class="notice" aria-live="polite">Preview only: this form does not send or store information yet.</p>
+              <p id="enroll-result" class="notice" aria-live="polite">Submitting will open your email application with the enrollment information addressed to epCeluX@gmail.com and USUANELaDea@yahoo.com.</p>
             </form>
           </div>
           <div class="panel" id="signin">
@@ -185,7 +185,23 @@
     });
     document.getElementById('enroll-form').addEventListener('submit', function(event) {
       event.preventDefault();
-      document.getElementById('enroll-result').textContent = 'Thank you. Your enrollment inquiry has been prepared in this preview, but has not been sent or saved.';
+      var form = event.currentTarget;
+      var data = new FormData(form);
+      var subject = 'Student or Member Enrollment Inquiry - ' + (data.get('name') || 'Applicant');
+      var body =
+        'Full name: ' + (data.get('name') || '') + '\n' +
+        'Email address: ' + (data.get('email') || '') + '\n' +
+        'Phone number: ' + (data.get('phone') || '') + '\n' +
+        'Preferred contact method: ' + (data.get('contact') || '') + '\n' +
+        'Enrollment type: ' + (data.get('type') || '') + '\n' +
+        'Program or area of interest: ' + (data.get('interest') || '') + '\n';
+      var mailto =
+        'mailto:epCeluX@gmail.com' +
+        '?cc=' + encodeURIComponent('USUANELaDea@yahoo.com') +
+        '&subject=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(body);
+      document.getElementById('enroll-result').textContent = 'Your email application is opening. Review the details and send the email to deliver the enrollment inquiry.';
+      window.location.href = mailto;
     });
     document.getElementById('signin-form').addEventListener('submit', function(event) {
       event.preventDefault();

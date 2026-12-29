@@ -148,6 +148,7 @@
               <label style="display:flex;gap:9px;align-items:flex-start"><input type="checkbox" required style="width:auto;margin-top:5px"> I agree that the organization may contact me about this inquiry.</label>
               <button class="btn" type="submit">Submit enrollment inquiry</button>
               <p id="enroll-result" class="notice" aria-live="polite">Submitting will open your email application with the enrollment information addressed to epCeluX@gmail.com and USUANELaDea@yahoo.com.</p>
+              <p class="notice"><strong>Manual account activation:</strong> After the registration is reviewed, Cueaelce may assign a phone-number or email-address reference to the participant's name and register an administrator-selected password. Do not send a desired password by email.</p>
             </form>
           </div>
           <div class="panel" id="signin">
@@ -157,9 +158,9 @@
               <div><label for="login-id">Email or phone number</label><input id="login-id" name="login" autocomplete="username" required></div>
               <div><label for="login-password">Password</label><input id="login-password" name="password" type="password" autocomplete="current-password" required></div>
               <button class="btn" type="submit">Sign in</button>
-              <p id="login-result" class="notice" aria-live="polite">Preview only: account authentication is not connected.</p>
+              <p id="login-result" class="notice" aria-live="polite">Sign-in is only available after manual account activation and administrator-confirmed password delivery.</p>
             </form>
-            <div class="notice"><strong>Account security:</strong> Do not enter a real password on this preview page. A secure authentication service, encrypted storage, password recovery, and administrator approval workflow must be implemented before launch.</div>
+            <div class="notice"><strong>Manual registration security:</strong> Cueaelce assigns the participant reference from the full name, phone number, or email address and registers the password separately. Until a secure authentication service is connected, this sign-in form is a preview only; do not enter or submit a real password.</div>
           </div>
         </div>
       </div>
@@ -194,7 +195,8 @@
         'Phone number: ' + (data.get('phone') || '') + '\n' +
         'Preferred contact method: ' + (data.get('contact') || '') + '\n' +
         'Enrollment type: ' + (data.get('type') || '') + '\n' +
-        'Program or area of interest: ' + (data.get('interest') || '') + '\n';
+        'Program or area of interest: ' + (data.get('interest') || '') + '\n' +
+        'Account request: Manual registration and password activation after enrollment review.\n';
       var mailto =
         'mailto:epCeluX@gmail.com' +
         '?cc=' + encodeURIComponent('USUANELaDea@yahoo.com') +

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cueaelce.github.io/freelms-caribbean-profile/sitemap.xml

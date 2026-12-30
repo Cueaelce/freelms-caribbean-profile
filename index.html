@@ -261,6 +261,9 @@
             <div class="icon">N</div>
             <h3>NatCASH depositories</h3>
             <p>Any amount may be deposited to one of these destinations:</p>
+            <label for="natcash-search">Quick search depositories</label>
+            <input id="natcash-search" type="search" placeholder="Search number, website, or word" autocomplete="off">
+            <p id="natcash-search-status" class="muted" aria-live="polite">Showing all 3 depositories. Searches match this list, not the content of external websites.</p>
             <details>
               <summary>View deposit destinations</summary>
               <ul>
@@ -285,6 +288,27 @@
       link.addEventListener('click', function() {
         document.querySelector('.page-menu').removeAttribute('open');
       });
+    });
+    var natcashSearch = document.getElementById('natcash-search');
+    var natcashDetails = natcashSearch.parentElement.querySelector('details');
+    var natcashItems = Array.from(natcashDetails.querySelectorAll('li'));
+    var natcashStatus = document.getElementById('natcash-search-status');
+    natcashSearch.addEventListener('input', function() {
+      var words = natcashSearch.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+      var matches = 0;
+      natcashItems.forEach(function(item) {
+        var link = item.querySelector('a');
+        var searchableText = (item.textContent + ' ' + (link ? link.href : '')).toLocaleLowerCase();
+        var isMatch = words.every(function(word) {
+          return searchableText.includes(word);
+        });
+        item.hidden = !isMatch;
+        if (isMatch) matches += 1;
+      });
+      natcashDetails.open = words.length > 0;
+      natcashStatus.textContent = words.length
+        ? matches + (matches === 1 ? ' matching depository.' : ' matching depositories.') + ' Searches match this list, not external website content.'
+        : 'Showing all ' + natcashItems.length + ' depositories. Searches match this list, not the content of external websites.';
     });
     document.getElementById('enroll-form').addEventListener('submit', function(event) {
       event.preventDefault();

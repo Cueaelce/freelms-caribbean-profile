@@ -33,7 +33,7 @@
     .notice{font-size:13px;color:#64748b;background:#f7f9fb;border:1px solid #e3eaf0;border-radius:12px;padding:13px 15px;margin-top:17px}.linkcard{display:flex;align-items:center;justify-content:space-between;gap:18px;text-decoration:none;background:white;border:1px solid #e2eaf1;border-radius:16px;padding:18px;margin-top:12px}.linkcard:hover{border-color:var(--teal)}.linkcard strong{display:block;color:var(--navy)}.linkcard span{font-size:13px;color:var(--muted);overflow-wrap:anywhere}.arrow{font-size:23px;color:var(--blue)}
     .site-search{display:flex;align-items:center;gap:7px;flex:1;max-width:430px;margin-left:auto}.site-search input{min-width:0;background:white;padding:9px 12px}.site-search .btn{padding:9px 14px;white-space:nowrap}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
     .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{background:white;border:1px solid #e2eaf1;border-radius:17px;padding:23px}.icon{height:44px;width:44px;border-radius:13px;background:#e6f6f4;color:#087e78;display:grid;place-items:center;font-size:21px}.card h3{color:var(--navy);margin:13px 0 5px}.card p{font-size:14px;color:var(--muted);margin:0}
-    input,select{width:100%;padding:12px;border:1px solid #cfdae5;border-radius:10px;font:inherit}label{font-weight:700}form{display:grid;gap:12px}.contact{background:var(--navy);color:white;padding:55px 0}.contact h2{color:white}.contact p{color:#c8d8e4}.contact-row{display:flex;align-items:center;justify-content:space-between;gap:25px}footer{background:#091827;color:#bdccd8;padding:25px 0;font-size:13px}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    input,select{width:100%;padding:12px;border:1px solid #cfdae5;border-radius:10px;font:inherit}label{font-weight:700}form{display:grid;gap:12px}.phone-row{display:flex;align-items:center;justify-content:space-between;gap:12px}.copy-phone{background:#eaf5f6;color:#174d59;border:1px solid #b9d7d5;border-radius:999px;padding:6px 10px;font:700 12px Inter,Arial,sans-serif;cursor:pointer;white-space:nowrap}.copy-phone:hover{background:#d9efed}.copy-phone:focus-visible{outline:3px solid #f4b942;outline-offset:2px}.contact{background:var(--navy);color:white;padding:55px 0}.contact h2{color:white}.contact p{color:#c8d8e4}.contact-row{display:flex;align-items:center;justify-content:space-between;gap:25px}footer{background:#091827;color:#bdccd8;padding:25px 0;font-size:13px}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     @media(max-width:760px){.nav{height:auto;min-height:72px;flex-wrap:wrap;padding:12px 0}nav{display:block}.site-search{order:3;flex:0 0 100%;max-width:none}.navbtn{display:none}.page-menu{position:static}.page-options{top:64px;right:18px;width:min(210px,calc(100% - 36px))}.hero-grid,.profile-grid{grid-template-columns:1fr}.portrait-card{margin:0 auto;width:min(100%,420px)}.portrait{height:340px}.cards{grid-template-columns:1fr}.contact-row{display:block}.contact-row .btn{margin-top:14px}}
   </style>
 </head>
@@ -288,9 +288,9 @@
             <details>
               <summary>View deposit destinations</summary>
               <ul>
-                <li><strong>509 4349 5796</strong><br>Website: <a href="https://irout.my.canva.site/bicartcooledu" target="_blank" rel="noopener noreferrer">iRout.My.Canva.Site/bicartcooledu ↗</a></li>
-                <li><strong>509 3939 6977</strong><br>Website: <a href="https://crhhaiti.lovable.app/" target="_blank" rel="noopener noreferrer">crhhaiti.lovable.app ↗</a></li>
-                <li><strong>509 4364 3764</strong><br>Website: <a href="https://irout.my.canva.site/" target="_blank" rel="noopener noreferrer">iRout.My.Canva.Site ↗</a></li>
+                <li><span class="phone-row"><strong>509 4349 5796</strong><button class="copy-phone" type="button" data-phone="50943495796" aria-label="Copy phone number 509 4349 5796">Copy</button></span><br>Website: <a href="https://irout.my.canva.site/bicartcooledu" target="_blank" rel="noopener noreferrer">iRout.My.Canva.Site/bicartcooledu ↗</a></li>
+                <li><span class="phone-row"><strong>509 3939 6977</strong><button class="copy-phone" type="button" data-phone="50939396977" aria-label="Copy phone number 509 3939 6977">Copy</button></span><br>Website: <a href="https://crhhaiti.lovable.app/" target="_blank" rel="noopener noreferrer">crhhaiti.lovable.app ↗</a></li>
+                <li><span class="phone-row"><strong>509 4364 3764</strong><button class="copy-phone" type="button" data-phone="50943643764" aria-label="Copy phone number 509 4364 3764">Copy</button></span><br>Website: <a href="https://irout.my.canva.site/" target="_blank" rel="noopener noreferrer">iRout.My.Canva.Site ↗</a></li>
               </ul>
             </details>
             <div style="margin-top:24px">
@@ -328,6 +328,43 @@
     var natcashDetails = natcashSearch.parentElement.querySelector('details');
     var natcashItems = Array.from(natcashDetails.querySelectorAll('li'));
     var natcashStatus = document.getElementById('natcash-search-status');
+    function copyPhoneNumber(text, button) {
+      function showCopied() {
+        button.textContent = 'Copied!';
+        button.setAttribute('aria-label', 'Phone number copied');
+        natcashStatus.textContent = text + ' copied to clipboard.';
+        window.setTimeout(function() {
+          button.textContent = 'Copy';
+          button.setAttribute('aria-label', 'Copy phone number ' + text.replace(/(\d{3})(\d{4})(\d{4})/, '$1 $2 $3'));
+        }, 1800);
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(showCopied).catch(function() {
+          copyPhoneFallback(text, button, showCopied);
+        });
+      } else {
+        copyPhoneFallback(text, button, showCopied);
+      }
+    }
+    function copyPhoneFallback(text, button, showCopied) {
+      var field = document.createElement('textarea');
+      field.value = text;
+      field.setAttribute('readonly', '');
+      field.style.position = 'fixed';
+      field.style.opacity = '0';
+      document.body.appendChild(field);
+      field.select();
+      try {
+        if (document.execCommand('copy')) showCopied();
+      } finally {
+        document.body.removeChild(field);
+      }
+    }
+    document.querySelectorAll('.copy-phone').forEach(function(button) {
+      button.addEventListener('click', function() {
+        copyPhoneNumber(button.dataset.phone, button);
+      });
+    });
     natcashSearch.addEventListener('input', function() {
       var words = natcashSearch.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
       var matches = 0;
